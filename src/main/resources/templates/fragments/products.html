@@ -1,28 +1,87 @@
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity4">
 
-<head>
-</head>
+<div xmlns:th="http://www.thymeleaf.org"
+     xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity4"
+     th:fragment="products">
 
-<body>
+    <div class="row ekart-products">
 
-<div th:fragment="products">
-    <div class="panel-default well" th:each="product : ${products}">
-        <div class="panel-heading">
-            <h1 th:text="${product.name}"></h1>
+        <div class="col-sm-6 col-md-4"
+             th:each="product : ${products}">
+
+            <div class="ekart-product-card">
+
+                <!-- Bathing Soap -->
+                <img th:if="${product.name == 'Soap' or product.name == 'Bathing Soap'}"
+                     src="https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&amp;fit=crop&amp;w=600&amp;q=80"
+                     class="ekart-product-image"
+                     alt="Bathing Soap"/>
+
+                <!-- Tooth Brush -->
+                <img th:if="${product.name == 'Tooth Brush'}"
+                     src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&amp;fit=crop&amp;w=600&amp;q=80"
+                     class="ekart-product-image"
+                     alt="Tooth Brush"/>
+
+                <!-- Shirt -->
+                <img th:if="${product.name == 'Shirt'}"
+                     src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&amp;fit=crop&amp;w=600&amp;q=80"
+                     class="ekart-product-image"
+                     alt="Casual Shirt"/>
+
+                <!-- Office Bag -->
+                <img th:if="${product.name == 'Office Bag'}"
+                     src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&amp;fit=crop&amp;w=600&amp;q=80"
+                     class="ekart-product-image"
+                     alt="Office Bag"/>
+
+                <!-- Bottle -->
+                <img th:if="${product.name == 'Bottle'}"
+                     src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&amp;fit=crop&amp;w=600&amp;q=80"
+                     class="ekart-product-image"
+                     alt="Water Bottle"/>
+
+                <div class="product-details">
+
+                    <h3 class="product-name"
+                        th:text="${product.name}">
+                        Product Name
+                    </h3>
+
+                    <p class="product-description"
+                       th:text="${product.description}">
+                        Product Description
+                    </p>
+
+                    <div class="product-price" th:inline="text">
+                        $ [[${product.price}]]
+                    </div>
+
+                    <div class="product-stock"
+                         th:if="${product.quantity > 0}"
+                         th:inline="text">
+                        <span class="glyphicon glyphicon-ok-circle"></span>
+                        [[${product.quantity}]] items available
+                    </div>
+
+                    <div class="product-out-stock"
+                         th:if="${product.quantity == 0}">
+                        Out of Stock
+                    </div>
+
+                    <a th:href="@{'/shoppingCart/addProduct/{id}'(id=${product.id})}"
+                       sec:authorize="isAuthenticated()"
+                       th:if="${product.quantity > 0}"
+                       class="btn btn-primary ekart-buy-button">
+                        <span class="glyphicon glyphicon-shopping-cart"></span>
+                        Add to Cart
+                    </a>
+
+                </div>
+
+            </div>
+
         </div>
-        <h3 th:text="${product.description}" class="panel-body">Description</h3>
-        <div class="row panel-footer">
-            <div th:inline="text" class="col-md-2">Price: [[${product.price}]] $</div>
-            <div th:inline="text" class="col-md-9">In Stock: [[${product.quantity}]]</div>
-            <a th:href="@{'/shoppingCart/addProduct/{id}'(id=${product.id})}" class="col-md-1"
-               sec:authorize="isAuthenticated()" th:if="${product.quantity}>0">
-                <button type="button" class="btn btn-primary" th:text="Buy">Buy</button>
-            </a>
-        </div>
-        <br></br>
+
     </div>
-</div>
 
-</body>
-</html>
+</div>
