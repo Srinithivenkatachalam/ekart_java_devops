@@ -30,7 +30,7 @@ pipeline {
 
         stage('SonarQube Analysis') {
             steps {
-                withSonarQubeEnv('sonar-server') {
+                withSonarQubeEnv('SonarQube')  {
                     sh 'mvn sonar:sonar -Dsonar.projectKey=ekart-java-devops -Dsonar.projectName=ekart-java-devops'
                 }
             }
