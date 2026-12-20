@@ -61,5 +61,31 @@ pipeline {
                 }
             }
         }
+        
+        stage('Deploy to EC2') {
+            steps {
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'ekart-admin-credentials',
+                        usernameVariable: 'EKART_ADMIN_USER',
+                        passwordVariable: 'EKART_ADMIN_PASS'
+                    )
+                ]) {
+                    sh '''
+                        docker stop ekart-container || true
+                        docker rm ekart-container || true
+
+                        docker run -d \
+                            --name ekart-container \
+                            --restart unless-stopped \
+                            -p 8070:8070 \
+                            -e ADMIN_USERNAME="$EKART_ADMIN_USER" \
+                            -e ADMIN_PASSWORD="$EKART_ADMIN_PASS" \
+                            "$DOCKER_IMAGE:$BUILD_NUMBER"
+                    '''
+                }
+            }
+        }
+
     }
 }
