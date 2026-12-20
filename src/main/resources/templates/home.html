@@ -1,23 +1,57 @@
-<!DOCTYPE HTML>
+
+<!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 
 <head>
-    <div th:replace="/fragments/header :: header"/>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+
+    <link rel="stylesheet"
+          th:href="@{/webjars/bootstrap/3.3.7/css/bootstrap.min.css}"/>
+
+    <link rel="stylesheet"
+          th:href="@{/css/main.css}"/>
+
+    <script th:src="@{/webjars/jquery/2.1.4/jquery.min.js}"></script>
+    <script th:src="@{/webjars/bootstrap/3.3.7/js/bootstrap.min.js}"></script>
 </head>
 
 <body>
 
-<div th:replace="/fragments/header :: navbar"/>
+    <div th:replace="/fragments/header :: navbar"></div>
 
-<div class="container">
+    <div class="container">
 
-    <div th:replace="/fragments/products :: products"/>
+        <!-- Homepage Banner -->
+        <div class="ekart-hero">
 
-    <div th:replace="/fragments/pagination :: pagination(URLparameter='/home')"/>
+            <div class="hero-content">
+                <h1>Welcome to eKart!</h1>
 
-</div>
+                <p>
+                    Discover amazing products at great prices.
+                    Your everyday shopping, made simple.
+                </p>
 
-<div th:replace="/fragments/footer :: footer"/>
+                <a href="#products" class="btn hero-button">
+                    Shop Now
+                </a>
+            </div>
+
+        </div>
+
+        <!-- Product Section -->
+        <h2 class="section-title" id="products">
+            Explore Our Products
+        </h2>
+
+        <div th:replace="/fragments/products :: products"></div>
+
+        <div th:replace="/fragments/pagination :: pagination(URLparameter='/home')"></div>
+
+    </div>
+
+    <div th:replace="/fragments/footer :: footer"></div>
 
 </body>
 </html>

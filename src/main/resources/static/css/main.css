@@ -1,31 +1,352 @@
+
+/* ==============================
+   EKART - GLOBAL DESIGN
+================================ */
+
+body {
+    background-color: #f5f7fb;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #263238;
+    margin: 0;
+}
+
+.container {
+    padding-top: 25px;
+    padding-bottom: 30px;
+}
+
 h1 {
-    color: #0000FF;
+    color: #173b75;
 }
 
 h2 {
-    color: #FF0000;
-}
-
-footer {
-    margin-top: 60px;
-}
-
-.validation-message {
-    font-style: normal;
-    font-size: 10px;
-    color: #FF1C19;
+    color: #263238;
 }
 
 a {
-    transition: all .2s;
+    transition: all 0.2s ease;
 }
 
-a:hover, a:focus, a:active {
-    color: purple;
+a:hover,
+a:focus {
     text-decoration: none;
 }
+
+/* ==============================
+   PRODUCT GRID
+================================ */
+
+.ekart-products {
+    margin-top: 15px;
+}
+
+.ekart-products > div {
+    margin-bottom: 25px;
+}
+
+/* ==============================
+   PRODUCT CARD
+================================ */
+
+.ekart-product-card {
+    background: #ffffff;
+    border: 1px solid #e5eaf2;
+    border-radius: 12px;
+    min-height: 310px;
+    padding: 25px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    transition: all 0.25s ease;
+}
+
+.ekart-product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.10);
+    border-color: #c8d8f5;
+}
+
+/* ==============================
+   PRODUCT ICON
+================================ */
+
+.product-icon {
+    height: 75px;
+    width: 75px;
+    background: #edf3ff;
+    color: #2463c5;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+/* ==============================
+   PRODUCT DETAILS
+================================ */
+
+.product-name {
+    font-size: 21px;
+    font-weight: 600;
+    color: #183b70;
+    margin-top: 5px;
+    margin-bottom: 12px;
+    min-height: 28px;
+}
+
+.product-description {
+    color: #687586;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 42px;
+}
+
+.product-price {
+    color: #172f55;
+    font-size: 23px;
+    font-weight: 700;
+    margin-top: 18px;
+    margin-bottom: 12px;
+}
+
+.product-stock {
+    color: #16834a;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.product-out-stock {
+    color: #d93025;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+/* ==============================
+   ADD TO CART BUTTON
+================================ */
+
+.ekart-buy-button {
+    background-color: #2463c5;
+    border: none;
+    border-radius: 6px;
+    padding: 11px 18px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.ekart-buy-button:hover,
+.ekart-buy-button:focus {
+    background-color: #174a9c;
+    color: #ffffff;
+}
+
+/* ==============================
+   PAGINATION
+================================ */
 
 .pagination {
     display: block;
     text-align: center;
+    margin-top: 25px;
+}
+
+/* ==============================
+   VALIDATION AND FOOTER
+================================ */
+
+.validation-message {
+    font-size: 12px;
+    color: #d93025;
+}
+
+footer {
+    margin-top: 50px;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 767px) {
+
+    .container {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .ekart-product-card {
+        min-height: auto;
+        margin-bottom: 10px;
+    }
+
+    .product-name {
+        font-size: 19px;
+    }
+
+}
+
+/* EKART LOGIN PAGE */
+
+.login-page {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 440px;
+    padding: 40px;
+    border-radius: 15px;
+    border: 1px solid #e5eaf2;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+    margin: 30px auto;
+}
+
+.login-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 15px;
+    background: #edf3ff;
+    color: #2463c5;
+    font-size: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+}
+
+.login-card h2 {
+    text-align: center;
+    color: #173b75;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.login-subtitle {
+    text-align: center;
+    color: #778395;
+    margin-bottom: 30px;
+}
+
+.login-card label {
+    color: #34445b;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.login-card .form-control {
+    height: 48px;
+    border-radius: 7px;
+    box-shadow: none;
+    border: 1px solid #dce3ed;
+}
+
+.login-card .form-control:focus {
+    border-color: #2463c5;
+    box-shadow: 0 0 5px rgba(36, 99, 197, 0.15);
+}
+
+.login-button {
+    background: #2463c5;
+    border: none;
+    border-radius: 7px;
+    padding: 12px;
+    font-weight: 600;
+    margin-top: 20px;
+}
+
+.login-button:hover,
+.login-button:focus {
+    background: #174a9c;
+}
+
+.login-footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #778395;
+}
+
+.login-footer a {
+    color: #2463c5;
+    font-weight: 600;
+    margin-left: 5px;
+}
+/* Homepage Hero Banner */
+
+.ekart-hero {
+    background: linear-gradient(120deg, #173b75, #3478d4);
+    border-radius: 18px;
+    padding: 65px 55px;
+    margin-top: 35px;
+    margin-bottom: 40px;
+    color: #ffffff;
+    box-shadow: 0 10px 25px rgba(23, 59, 117, 0.18);
+}
+
+.hero-content h1 {
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 18px;
+    color: #ffffff;
+}
+
+.hero-content p {
+    font-size: 18px;
+    line-height: 1.7;
+    max-width: 600px;
+    color: #e4edff;
+    margin-bottom: 28px;
+}
+
+.hero-button {
+    background: #ffffff;
+    color: #173b75;
+    border: none;
+    border-radius: 7px;
+    padding: 13px 28px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.hero-button:hover {
+    background: #e8efff;
+    color: #173b75;
+    text-decoration: none;
+}
+
+.section-title {
+    color: #173b75;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 28px;
+}
+
+@media (max-width: 767px) {
+    .ekart-hero {
+        padding: 40px 25px;
+    }
+
+    .hero-content h1 {
+        font-size: 30px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+}
+
+/* Product Images */
+
+.ekart-product-image {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    background: #ffffff;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    padding: 10px;
 }
